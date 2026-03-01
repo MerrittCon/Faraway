@@ -256,7 +256,7 @@ body.dark .round-block{
 <div id="toast" class="toast">Round recorded! 🧭</div>
 
 <script>
-const STORAGE_KEY="faraway-scorepad-v2";
+const STORAGE_KEY="faraway-scorepad-v3";
 const DARK_KEY="faraway-darkmode";
 const players=6;
 
@@ -280,12 +280,18 @@ function numOrZero(v){ const n=Number(v); return Number.isFinite(n)?n:0; }
 function getPlayerNames(){ return [...document.querySelectorAll("input.name")].map((el,i)=>el.value.trim()||`P${i+1}`); }
 function showToast(){ toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"),1400); }
 
-/* ✅ FARAWAY ROWS: R1..R8, then R8..R1, then Sanctuaries, then total */
+/* ✅ CORRECT FARAWAY ROWS: Region 8 → Region 1, then Sanctuaries */
 const rows = [
-  ...Array.from({length:8}, (_,i)=>({ key:`r${i+1}`, label:`Region ${i+1}` })),
-  ...Array.from({length:8}, (_,i)=>({ key:`rev${8-i}`, label:`Region ${8-i} (reverse)` })),
-  { key:"sanctuaries", label:"Sanctuaries" },
-  { key:"total", label:"Σ Total", total:true }
+  {label:"Region 8"},
+  {label:"Region 7"},
+  {label:"Region 6"},
+  {label:"Region 5"},
+  {label:"Region 4"},
+  {label:"Region 3"},
+  {label:"Region 2"},
+  {label:"Region 1"},
+  {label:"Sanctuaries"},
+  {label:"Σ Total", total:true}
 ];
 
 const inputsByPlayer=Array.from({length:players},()=>[]);
@@ -340,7 +346,6 @@ function addRound(){
   const namesSnapshot=getPlayerNames();
   history.push({ totals, names:namesSnapshot, date:new Date().toLocaleString() });
 
-  // clear scores
   inputsByPlayer.forEach(arr=>arr.forEach(inp=>inp.value=""));
 
   renderHistory();
